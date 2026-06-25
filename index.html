@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FAQ Chatbot</title>
+    <style>
+        #chatbox {
+            width: 300px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 20px;
+        }
+
+        #messages {
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 5px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 70%;
+            padding: 5px;
+        }
+
+        button {
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="chatbox">
+    <h3>FAQ Chatbot</h3>
+
+    <div id="messages"></div>
+
+    <input type="text" id="userInput" placeholder="Ask a question...">
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+function sendMessage() {
+    let input = document.getElementById("userInput").value.toLowerCase();
+    let messages = document.getElementById("messages");
+
+    let reply = "Sorry, I don't understand.";
+
+    if (input.includes("hello")) {
+        reply = "Hello! How can I help you?";
+    }
+    else if (input.includes("translate")) {
+        reply = "Enter text and select a language to translate.";
+    }
+    else if (input.includes("languages")) {
+        reply = "English, Tamil, Hindi, French and more are supported.";
+    }
+    else if (input.includes("free")) {
+        reply = "Yes, this translator is free to use.";
+    }
+
+    messages.innerHTML += "<p><b>You:</b> " + input + "</p>";
+    messages.innerHTML += "<p><b>Bot:</b> " + reply + "</p>";
+
+    document.getElementById("userInput").value = "";
+}
+</script>
+
+</body>
+</html>
